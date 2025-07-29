@@ -14,7 +14,7 @@ import CheckoutPage from "./pages/CheckoutPage";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentCancelled from "./pages/PaymentCancelled";
 import ScheduleSession from "./pages/ScheduleSession";
-import ViewSessions from "./pages/ViewSessions";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -35,8 +35,11 @@ const AppShell = () => {
       <Route path="/plans/:serviceId" element={<PlansPage />} />
       <Route path="/checkout/:planId" element={<CheckoutPage />} />
       <Route path="/payment-plans" element={<PaymentPlans />} />
-            <Route path="/schedule-session" element={<ScheduleSession />} />
-            <Route path="/view-sessions" element={<ViewSessions />} />
+      <Route path="/schedule-session" element={
+        <ProtectedRoute>
+          <ScheduleSession />
+        </ProtectedRoute>
+      } />
       <Route path="/payment-success" element={<PaymentSuccess />} />
       <Route path="/payment-cancelled" element={<PaymentCancelled />} />
       <Route path="*" element={<NotFound />} />
