@@ -1,6 +1,7 @@
 import { Calendar, MessageSquare, FileText, Heart, Smartphone, Clock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const ServicesSection = () => {
   const services = [
@@ -80,12 +81,14 @@ const ServicesSection = () => {
                   ))}
                 </div>
 
-                <Button 
-                  variant="outline" 
-                  className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all"
-                >
-                  Learn More
-                </Button>
+                <Link to="/payment-plans">
+                  <Button 
+                    variant="outline" 
+                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all"
+                  >
+                    View Plans
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           ))}
