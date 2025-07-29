@@ -19,7 +19,7 @@ const CheckoutPage = () => {
       setLoading(false);
       return;
     }
-    createCheckoutSession({ planId })
+    createCheckoutSession({ plan: planId!, price: 0 })
       .then((res) => {
         window.location.href = res.url;
       })

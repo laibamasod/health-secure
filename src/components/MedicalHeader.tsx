@@ -46,6 +46,9 @@ const MedicalHeader = () => {
             <a href="#services" className="text-foreground hover:text-primary transition-colors font-medium">
               Services
             </a>
+            <Link to="/schedule-session" className="text-foreground hover:text-primary transition-colors font-medium">
+              Schedule
+            </Link>
             <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium">
               About
             </a>
