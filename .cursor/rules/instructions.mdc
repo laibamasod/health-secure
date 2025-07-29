@@ -1,0 +1,94 @@
+---
+alwaysApply: true
+---
+# Cursor Instructions for This React Project
+
+## Purpose
+These guidelines ensure all generated code aligns with best practices for React, TypeScript, React Hook Form, and Tailwind CSS, as used in this project.
+
+## General Principles
+- **Clarity & Readability:** Write code that is easy to understand and maintain.
+- **Consistency:** Follow established patterns and conventions in the codebase.
+- **Performance:** Avoid unnecessary computations or re-renders.
+- **DRY:** Promote reusable code via components, hooks, and utilities.
+- **SOLID:** Adhere to SOLID principles, especially Single Responsibility and Open/Closed.
+- **Type Safety:** Use TypeScript everywhere. Prefer interfaces/types for all data, props, and state.
+- **KISS:** Prefer simple, composable solutions.
+
+## Component Design
+- Use **functional components** with hooks. Avoid class components unless for error boundaries.
+- **Props:**
+  - Destructure props in the function signature.
+  - Define prop types with TypeScript interfaces/types.
+  - Avoid passing overly complex prop objects.
+- **Naming:**
+  - Components/files: PascalCase (e.g., `PatientLogin.tsx`)
+  - Hooks: useCamelCase (e.g., `useFormState`)
+  - Variables/functions: camelCase
+  - Constants/enums: UPPER_SNAKE_CASE
+  - Folders: kebab-case
+- **Structure:**
+  - Keep components focused (SRP). Decompose large components.
+  - Place reusable components in `src/components`.
+  - Feature-specific components in feature folders.
+  - Use `index.ts` for easier imports.
+
+## Forms (React Hook Form)
+- Use `useForm` and `Controller` for all forms.
+- Type all form data with TypeScript interfaces.
+- Validate fields with RHF's validation options.
+- Prefer controlled components for custom inputs.
+- Show error messages for invalid fields.
+- Keep form logic DRY—extract repeated logic into hooks/utilities.
+
+## State Management
+- Use `useState` for simple local state.
+- Use `useReducer` for complex local state.
+- Use Context API for low-frequency global state.
+- For async data, use React Query or similar (as in this project).
+- Always treat state/props as immutable.
+
+## Hooks
+- Follow the Rules of Hooks strictly.
+- Create custom hooks for reusable logic; place in `src/hooks`.
+- Type hook return values and arguments.
+- Use `useCallback`/`useMemo` for performance only when needed.
+
+## Styling
+- Use **Tailwind CSS** utility classes in JSX for styling.
+- Keep className usage consistent and readable.
+- Avoid inline styles unless necessary.
+
+## Performance
+- Use `React.memo` for expensive, prop-driven components.
+- Avoid anonymous functions in props to memoized children.
+- Use code splitting (`React.lazy`, `Suspense`) for large pages/components.
+- Use list virtualization for large lists.
+
+## Accessibility (a11y)
+- Use semantic HTML tags.
+- Use ARIA attributes when needed.
+- Ensure all interactive elements are keyboard accessible.
+- Provide labels for all form inputs.
+- Manage focus in modals/dynamic UIs.
+
+## Testing
+- Use React Testing Library for component tests.
+- Write unit tests for helpers and hooks.
+- Use Jest for mocking and assertions.
+- Place tests next to components or in `__tests__` folders.
+
+## Code Style & Formatting
+- Follow ESLint and Prettier configs.
+- Group imports: React, external, internal, styles/assets.
+- Prefer absolute imports if configured.
+- Use comments/JSDoc for complex logic.
+
+## Error Handling
+- Use error boundaries for rendering errors.
+- Use try/catch for async operations and show user-friendly errors.
+
+## Miscellaneous
+- Always provide stable, unique keys in lists.
+- Keep dependencies updated and minimal.
+- Add comments for complex or non-obvious code. 

@@ -2,6 +2,7 @@ import { Shield, CheckCircle, Lock, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@/assets/hero-medical.jpg";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
@@ -42,10 +43,11 @@ const HeroSection = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Button 
+                asChild
                 size="lg" 
                 className="bg-gradient-primary hover:bg-primary-hover shadow-medical text-lg px-8 py-6"
               >
-                Access Patient Portal
+                <Link to="/patient-login">Access Patient Portal</Link>
               </Button>
               <Button 
                 variant="outline" 

@@ -1,8 +1,13 @@
 import { Shield, Menu, Phone, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 const MedicalHeader = () => {
+  const { user, isAuthenticated, logout } = useAuth();
   return (
     <header className="bg-background border-b border-border sticky top-0 z-50 shadow-card">
       {/* Trust Bar */}
@@ -53,12 +58,31 @@ const MedicalHeader = () => {
           </nav>
 
           <div className="flex items-center gap-4">
-            <Button variant="outline" className="hidden sm:inline-flex">
-              Patient Login
-            </Button>
-            <Button className="bg-gradient-primary hover:bg-primary-hover shadow-medical">
-              Provider Portal
-            </Button>
+            {!isAuthenticated && (
+              <>
+                <Button variant="outline" className="hidden sm:inline-flex" asChild>
+                  <Link to="/patient-login">Patient Login</Link>
+                </Button>
+                <Button className="bg-gradient-primary hover:bg-primary-hover shadow-medical">
+                  Provider Portal
+                </Button>
+              </>
+            )}
+            {isAuthenticated && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Avatar className="cursor-pointer">
+                    <AvatarFallback>{user?.name?.[0] || user?.email?.[0] || "U"}</AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem asChild>
+                    <Link to="/profile">View Profile</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={logout}>Logout</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
 
             {/* Mobile Menu */}
             <Sheet>
@@ -88,12 +112,30 @@ const MedicalHeader = () => {
                     Contact
                   </a>
                   <div className="border-t pt-4">
-                    <Button variant="outline" className="w-full mb-2">
-                      Patient Login
-                    </Button>
-                    <Button className="w-full bg-gradient-primary">
-                      Provider Portal
-                    </Button>
+                    {!isAuthenticated ? (
+                      <>
+                        <Button variant="outline" className="w-full mb-2" asChild>
+                          <Link to="/patient-login">Patient Login</Link>
+                        </Button>
+                        <Button className="w-full bg-gradient-primary">
+                          Provider Portal
+                        </Button>
+                      </>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Avatar className="w-8 h-8 mx-auto cursor-pointer">
+                            <AvatarFallback>{user?.name?.[0] || user?.email?.[0] || "U"}</AvatarFallback>
+                          </Avatar>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem asChild>
+                            <Link to="/profile">View Profile</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={logout}>Logout</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
                   </div>
                 </nav>
               </SheetContent>
