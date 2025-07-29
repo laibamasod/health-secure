@@ -46,9 +46,19 @@ const MedicalHeader = () => {
             <a href="/#services" className="text-foreground hover:text-primary transition-colors font-medium">
               Services
             </a>
-            <Link to="/schedule-session" className="text-foreground hover:text-primary transition-colors font-medium">
-              Schedule
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="text-foreground hover:text-primary transition-colors font-medium">
+                Schedule
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem asChild>
+                  <Link to="/schedule-session">Schedule a Session</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/view-sessions">View Existing Sessions</Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <a href="/#about" className="text-foreground hover:text-primary transition-colors font-medium">
               About
             </a>
@@ -106,7 +116,10 @@ const MedicalHeader = () => {
                     Services
                   </a>
                   <Link to="/schedule-session" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
-                    Schedule
+                    Schedule a Session
+                  </Link>
+                  <Link to="/view-sessions" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                    View Existing Sessions
                   </Link>
                   <a href="/#about" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                     About
