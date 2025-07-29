@@ -11,6 +11,8 @@ import PatientSignup from "./pages/PatientSignup";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import PlansPage from "./pages/PlansPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCancelled from "./pages/PaymentCancelled";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +33,8 @@ const AppShell = () => {
       <Route path="/plans/:serviceId" element={<PlansPage />} />
       <Route path="/checkout/:planId" element={<CheckoutPage />} />
       <Route path="/payment-plans" element={<PaymentPlans />} />
+      <Route path="/payment-success" element={<PaymentSuccess />} />
+      <Route path="/payment-cancelled" element={<PaymentCancelled />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { loginPatient, LoginPatientRequest } from "@/lib/api";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import FormMessage from "@/components/ui/FormMessage";
 import UnauthenticatedRoute from "@/components/UnauthenticatedRoute";
 import { useAuth } from "@/context/AuthContext";
+import heroMedical from "@/assets/hero-medical.jpg";
 
 interface LoginFormInputs {
   email: string;
@@ -56,8 +57,27 @@ const PatientLogin = () => {
 
   return (
     <UnauthenticatedRoute>
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-full max-w-md p-8 bg-white rounded shadow">
+      <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: `url(${heroMedical})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            filter: "brightness(0.7)", // Optional: darken for contrast
+          }}
+          aria-hidden="true"
+        />
+        {/* Optional overlay for extra contrast */}
+        <div className="absolute inset-0 bg-black/40 z-0" aria-hidden="true" />
+        {/* Login box */}
+        <div className="relative z-10 w-full max-w-md mx-auto bg-white/90 rounded-xl shadow-lg p-8">
+          {/* Back to Home Link styled extra small and above the title */}
+          <Link to="/" className="text-primary font-medium hover:underline flex items-center gap-1 text-xs py-0.5 px-1.5 mb-2 w-fit">
+            <ArrowLeft className="w-3 h-3" />
+            Home
+          </Link>
           <h2 className="text-2xl font-bold mb-6 text-center">Patient Login</h2>
           <FormMessage type={formMessage?.type || "error"} message={formMessage?.text || null} />
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

@@ -78,7 +78,7 @@ export interface CurrentUserResponse {
 
 export async function getCurrentUser(): Promise<CurrentUserResponse> {
   const authToken = localStorage.getItem("authToken");
-  if (!authToken) throw new Error("No auth token found");
+  if (!authToken) throw new Error("No authentication token found. Please log in.");
   const response = await fetch("https://x8ki-letl-twmt.n7.xano.io/api:P_dU8N5a/auth/me", {
     headers: {
       "Authorization": `Bearer ${authToken}`,
@@ -95,31 +95,45 @@ export async function getCurrentUser(): Promise<CurrentUserResponse> {
   return response.json();
 }
 
-export interface CreateCheckoutSessionRequest {
-  planId: string;
+export interface CheckoutSessionResponse {
+  response: {
+    result: {
+      url: string;
+      // Add other properties here as needed
+      [key: string]: any;
+    };
+    // Add other properties here as needed
+    [key: string]: any;
+  };
+  // Add other properties here as needed
+  [key: string]: any;
 }
 
-export interface CreateCheckoutSessionResponse {
-  url: string;
+export interface CheckoutSessionPayload {
+  plan: string;
+  price: number; // in cents
 }
 
-export async function createCheckoutSession(data: CreateCheckoutSessionRequest): Promise<CreateCheckoutSessionResponse> {
-  const authToken = localStorage.getItem("authToken");
-  const response = await fetch("https://x8ki-letl-twmt.n7.xano.io/api:P_dU8N5a/create-checkout-session", {
+export const createCheckoutSession = async ({ plan, price }: CheckoutSessionPayload): Promise<CheckoutSessionResponse> => {
+  const token = localStorage.getItem("authToken");
+  if (!token) {
+    // Throw a custom error with a code
+    const error = new Error("No authentication token found. Please log in.");
+    (error as any).code = "NO_AUTH";
+    throw error;
+  }
+
+  const response = await fetch("https://x8ki-letl-twmt.n7.xano.io/api:cZE3743t/create-checkout-session", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(authToken ? { "Authorization": `Bearer ${authToken}` } : {}),
+      "Authorization": `Bearer ${token}`,
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify({ plan, price }),
   });
   if (!response.ok) {
-    let errorMsg = "Failed to create checkout session";
-    try {
-      const errorData = await response.json();
-      errorMsg = errorData.message || errorMsg;
-    } catch {}
-    throw new Error(errorMsg);
+    const errorText = await response.text();
+    throw new Error(`Failed to create checkout session: ${errorText}`);
   }
   return response.json();
-} 
+}; 

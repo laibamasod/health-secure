@@ -2,7 +2,9 @@ import { Check, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { createCheckoutSession } from "@/lib/api";
 
 const PaymentPlans = () => {
   const plans = [
@@ -56,6 +58,28 @@ const PaymentPlans = () => {
       popular: false
     }
   ];
+
+  const navigate = useNavigate();
+
+  const checkoutMutation = useMutation({
+    mutationFn: ({ plan, price }: { plan: string; price: number }) => createCheckoutSession({ plan, price }),
+    onSuccess: (data) => {
+      console.log(data); // For debugging, see the full response
+      if (data?.response?.status === 200) {
+        const url = data?.response?.result?.url;
+        window.location.href = url;
+      } else {
+        console.log("No checkout URL returned from API.");
+      }
+    },
+    onError: (error: any) => {
+      if (error?.code === "NO_AUTH") {
+        navigate("/patient-login");
+      } else {
+        console.log(error.message || "Failed to start checkout. Please try again.");
+      }
+    },
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -127,8 +151,14 @@ const PaymentPlans = () => {
                         : ''
                     }`}
                     variant={plan.popular ? 'default' : 'outline'}
+                    onClick={() => {
+                      // Remove $ and convert to cents
+                      const priceInCents = Math.round(Number(plan.price.replace("$", "")) * 100);
+                      checkoutMutation.mutate({ plan: plan.name, price: priceInCents });
+                    }}
+                    disabled={checkoutMutation.isPending}
                   >
-                    {plan.buttonText}
+                    {checkoutMutation.isPending ? "Redirecting..." : plan.buttonText}
                   </Button>
                 </CardContent>
               </Card>
