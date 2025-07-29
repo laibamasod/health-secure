@@ -43,19 +43,19 @@ const MedicalHeader = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#services" className="text-foreground hover:text-primary transition-colors font-medium">
+            <a href="/#services" className="text-foreground hover:text-primary transition-colors font-medium">
               Services
             </a>
             <Link to="/schedule-session" className="text-foreground hover:text-primary transition-colors font-medium">
               Schedule
             </Link>
-            <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium">
+            <a href="/#about" className="text-foreground hover:text-primary transition-colors font-medium">
               About
             </a>
-            <a href="#security" className="text-foreground hover:text-primary transition-colors font-medium">
+            <a href="/#security" className="text-foreground hover:text-primary transition-colors font-medium">
               Security
             </a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium">
+            <a href="/#contact" className="text-foreground hover:text-primary transition-colors font-medium">
               Contact
             </a>
           </nav>
@@ -102,16 +102,19 @@ const MedicalHeader = () => {
                   </SheetDescription>
                 </SheetHeader>
                 <nav className="flex flex-col gap-4 mt-6">
-                  <a href="#services" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                  <a href="/#services" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                     Services
                   </a>
-                  <a href="#about" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                  <Link to="/schedule-session" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                    Schedule
+                  </Link>
+                  <a href="/#about" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                     About
                   </a>
-                  <a href="#security" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                  <a href="/#security" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                     Security
                   </a>
-                  <a href="#contact" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                  <a href="/#contact" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                     Contact
                   </a>
                   <div className="border-t pt-4">
