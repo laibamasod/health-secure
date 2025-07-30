@@ -15,6 +15,7 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentCancelled from "./pages/PaymentCancelled";
 import ScheduleSession from "./pages/ScheduleSession";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ChatPage from './pages/ChatPage';
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,11 @@ const AppShell = () => {
       <Route path="/schedule-session" element={
         <ProtectedRoute>
           <ScheduleSession />
+        </ProtectedRoute>
+      } />
+      <Route path="/chat" element={
+        <ProtectedRoute>
+          <ChatPage />
         </ProtectedRoute>
       } />
       <Route path="/payment-success" element={<PaymentSuccess />} />

@@ -51,6 +51,11 @@ const MedicalHeader = () => {
                 Schedule
               </Link>
             )}
+            {isAuthenticated && (
+              <Link to="/chat" className="text-foreground hover:text-primary transition-colors font-medium">
+                Chat
+              </Link>
+            )}
             <a href="/#security" className="text-foreground hover:text-primary transition-colors font-medium">
               Security
             </a>
@@ -107,6 +112,11 @@ const MedicalHeader = () => {
                   {isAuthenticated && (
                     <Link to="/schedule-session" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
                       Schedule a Session
+                    </Link>
+                  )}
+                  {isAuthenticated && (
+                    <Link to="/chat" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                      Chat
                     </Link>
                   )}
                   <a href="/#security" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
